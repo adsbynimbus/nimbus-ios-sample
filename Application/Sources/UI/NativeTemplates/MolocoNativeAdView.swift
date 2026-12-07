@@ -146,27 +146,15 @@ final class MolocoNativeAdView: UIView, MolocoNativeAdViewType {
         advertiserView?.text = assets.sponsorText
         callToActionView?.setTitle(assets.ctaTitle, for: .normal)
         
-        if let mainImage = assets.mainImage {
-            let imageView = UIImageView(image: mainImage)
-            imageView.translatesAutoresizingMaskIntoConstraints = false
-            
-            mediaView.addSubview(imageView)
+        if let molocoMediaView = assets.mediaView {
+            molocoMediaView.translatesAutoresizingMaskIntoConstraints = false
+            mediaView.addSubview(molocoMediaView)
             
             NSLayoutConstraint.activate([
-                imageView.leadingAnchor.constraint(equalTo: mediaView.leadingAnchor),
-                imageView.trailingAnchor.constraint(equalTo: mediaView.trailingAnchor),
-                imageView.topAnchor.constraint(equalTo: mediaView.topAnchor),
-                imageView.bottomAnchor.constraint(equalTo: mediaView.bottomAnchor)
-            ])
-        } else if let videoView = assets.videoView {
-            videoView.translatesAutoresizingMaskIntoConstraints = false
-            mediaView.addSubview(videoView)
-            
-            NSLayoutConstraint.activate([
-                videoView.leadingAnchor.constraint(equalTo: mediaView.leadingAnchor),
-                videoView.trailingAnchor.constraint(equalTo: mediaView.trailingAnchor),
-                videoView.topAnchor.constraint(equalTo: mediaView.topAnchor),
-                videoView.bottomAnchor.constraint(equalTo: mediaView.bottomAnchor)
+                molocoMediaView.leadingAnchor.constraint(equalTo: mediaView.leadingAnchor),
+                molocoMediaView.trailingAnchor.constraint(equalTo: mediaView.trailingAnchor),
+                molocoMediaView.topAnchor.constraint(equalTo: mediaView.topAnchor),
+                molocoMediaView.bottomAnchor.constraint(equalTo: mediaView.bottomAnchor)
             ])
         }
     }
