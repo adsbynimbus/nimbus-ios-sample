@@ -22,7 +22,7 @@ import NimbusKit
 
 final class NativeTemplateView: UIView, NimbusKit.NativeAdView {
 
-    let content: NativeAdContent
+    let content: NimbusKit.NativeAd
 
     /// nil = each network's default corner (top-right for AdMob, Meta and Vungle).
     let adChoicesPosition: NativeAdChoicesPosition?
@@ -79,7 +79,7 @@ final class NativeTemplateView: UIView, NimbusKit.NativeAdView {
     // MARK: - Init
 
     init(
-        content: NativeAdContent,
+        content: NimbusKit.NativeAd,
         adChoicesPosition: NativeAdChoicesPosition? = nil
     ) {
         self.content = content
@@ -217,7 +217,7 @@ final class NativeTemplateView: UIView, NimbusKit.NativeAdView {
 
     // MARK: - Data
 
-    private func configure(with content: NativeAdContent) {
+    private func configure(with content: NativeAd) {
         iconSlot.isHidden = !content.hasIcon
 
         setText(content.headline, on: headlineLabel)
