@@ -49,9 +49,7 @@ class AdMobNativeViewController: SampleAdViewController {
             let nativeOptions = AdMobNativeAdOptions(preferredAdChoicesPosition: .topLeftCorner)
             
             self.nativeAd = try await Nimbus.inlineAd(position: "native") {
-                native { nativeAd, ad in
-                    NativeTemplateView(content: nativeAd, ad: ad)
-                }
+                native()
                 demand {
                     admob(nativeAdUnitId: nativePlacementId, options: nativeOptions)
                 }
@@ -62,7 +60,9 @@ class AdMobNativeViewController: SampleAdViewController {
             .onError { [weak self] error in
                 self?.didReceiveNimbusError(error: error)
             }
-            .show(in: contentView)
+            .show(in: contentView) { content in
+                NativeTemplateView(content: content)
+            }
         } catch {
             print("Failed to show ad: \(error)")
         }

@@ -27,14 +27,6 @@ final class NativeTemplateView: UIView, NimbusKit.NativeAdView {
     /// nil = each network's default corner (top-right for AdMob, Meta and Vungle).
     let adChoicesPosition: NativeAdChoicesPosition?
 
-    /// Getter for the ad this template belongs to.
-    ///
-    /// Safe to store: it holds the ad weakly, so it never keeps the ad alive, and it
-    /// returns nil once the ad is gone. Call it when you need the ad (e.g. from a button
-    /// action) and don't store what it returns. Avoid using the ad during init or
-    /// layout, because Nimbus is still rendering at that point.
-    private let ad: (@MainActor () -> Ad?)?
-
     // MARK: - Slots Nimbus fills
 
     let mediaContainer = UIView()
@@ -51,10 +43,6 @@ final class NativeTemplateView: UIView, NimbusKit.NativeAdView {
     private let starRatingView = UIStackView()
     private let callToActionButton = UIButton(configuration: .filled())
     private let adBadge = NativeTemplateView.makeAdBadge()
-
-    // MARK: - Template's own controls (not ad assets, never clickable for the ad)
-
-    private let hideButton = UIButton(configuration: .plain())
 
     // MARK: - Layout containers
 
@@ -92,11 +80,9 @@ final class NativeTemplateView: UIView, NimbusKit.NativeAdView {
 
     init(
         content: NativeAdContent,
-        ad: (@MainActor () -> Ad?)?,
         adChoicesPosition: NativeAdChoicesPosition? = nil
     ) {
         self.content = content
-        self.ad = ad
         self.adChoicesPosition = .bottomRight
         super.init(frame: .zero)
 
@@ -154,28 +140,6 @@ final class NativeTemplateView: UIView, NimbusKit.NativeAdView {
         callToActionButton.configuration?.cornerStyle = .capsule
         callToActionButton.setContentHuggingPriority(.required, for: .horizontal)
         callToActionButton.setContentCompressionResistancePriority(.required, for: .horizontal)
-
-        hideButton.configuration?.image = UIImage(systemName: "xmark")
-        hideButton.configuration?.preferredSymbolConfigurationForImage = UIImage.SymbolConfiguration(pointSize: 12, weight: .semibold)
-        hideButton.configuration?.baseForegroundColor = .secondaryLabel
-        hideButton.configuration?.contentInsets = NSDirectionalEdgeInsets(top: 6, leading: 6, bottom: 6, trailing: 6)
-        hideButton.accessibilityLabel = "Hide ad"
-        hideButton.setContentHuggingPriority(.required, for: .horizontal)
-        hideButton.setContentCompressionResistancePriority(.required, for: .horizontal)
-
-        // Only offered when the template was given the ad getter
-        hideButton.isHidden = ad == nil
-        hideButton.addAction(UIAction { [weak self] _ in
-            self?.hideAd()
-        }, for: .touchUpInside)
-    }
-
-    // MARK: - Using the ad
-
-    /// Runs on tap, long after rendering finished, so it's safe to use the ad here.
-    private func hideAd() {
-        guard let currentAd = ad?() else { return }   // nil if the ad was already destroyed
-        currentAd.destroy()
     }
 
     // MARK: - Hierarchy
@@ -200,9 +164,7 @@ final class NativeTemplateView: UIView, NimbusKit.NativeAdView {
         titleStack.axis = .vertical
         titleStack.spacing = 4
 
-        // The hide button sits at the end of the header row. When AdChoices is in a top
-        // corner, reserveAdChoicesCorner() insets this row, so the two never overlap.
-        configureRow(headerStack, axis: .horizontal, spacing: 12, views: [iconSlot, titleStack, hideButton])
+        configureRow(headerStack, axis: .horizontal, spacing: 12, views: [iconSlot, titleStack])
         headerStack.alignment = .center
 
         configureRow(textSection, axis: .vertical, spacing: 8, views: [headerStack, bodyLabel])

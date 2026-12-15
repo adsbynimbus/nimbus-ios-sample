@@ -112,9 +112,7 @@ class VungleViewController: SampleAdViewController {
             ])
             
             inlineAd = try await Nimbus.inlineAd(position: "TEST_NATIVE") {
-                native { content, ad in
-                    NativeTemplateView(content: content, ad: ad)
-                }
+                native()
             }
             .onEvent { [weak self] event in
                 self?.didReceiveNimbusEvent(event: event, ad: self?.inlineAd)
@@ -122,7 +120,9 @@ class VungleViewController: SampleAdViewController {
             .onError { [weak self] error in
                 self?.didReceiveNimbusError(error: error)
             }
-            .show(in: nativeAdContentView)
+            .show(in: nativeAdContentView) { content in
+                NativeTemplateView(content: content)
+            }
         }
     }
 }

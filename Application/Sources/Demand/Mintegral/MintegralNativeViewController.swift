@@ -42,9 +42,7 @@ class MintegralNativeViewController: SampleAdViewController {
     func showAd() async {
         do {
             nativeAd = try await Nimbus.inlineAd(position: "native") {
-                native { content, ad in
-                    NativeTemplateView(content: content, ad: ad)
-                }
+                native()
             }
             .onEvent { [weak self] event in
                 self?.didReceiveNimbusEvent(event: event, ad: self?.nativeAd)
@@ -52,7 +50,9 @@ class MintegralNativeViewController: SampleAdViewController {
             .onError { [weak self] error in
                 self?.didReceiveNimbusError(error: error)
             }
-            .show(in: contentView)
+            .show(in: contentView) { content in
+                NativeTemplateView(content: content)
+            }
         } catch {
             Nimbus.Log.ad.debug("Failed to show ad: \(error)")
         }
