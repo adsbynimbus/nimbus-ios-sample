@@ -49,7 +49,9 @@ class MetaNativeViewController: SampleAdViewController {
             .onError { [weak self] error in
                 self?.didReceiveNimbusError(error: error)
             }
-            .show(in: contentView)
+            .show(in: contentView) { content in
+                NativeTemplateView(content: content)
+            }
         } catch {
             Nimbus.Log.ad.debug("Failed to show ad: \(error)")
         }

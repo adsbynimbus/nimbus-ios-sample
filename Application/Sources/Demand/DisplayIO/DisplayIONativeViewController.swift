@@ -27,10 +27,6 @@ final class DisplayIONativeViewController: SampleAdViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        DisplayIOExtension.nativeAdViewProvider = { container, ad in
-            DisplayIONativeAdView(nativeAd: ad)
-        }
-        
         contentView.translatesAutoresizingMaskIntoConstraints = false
         contentView.backgroundColor = .clear
         
@@ -56,7 +52,9 @@ final class DisplayIONativeViewController: SampleAdViewController {
             .onError { [weak self] error in
                 self?.didReceiveNimbusError(error: error)
             }
-            .show(in: contentView)
+            .show(in: contentView) { content in
+                NativeTemplateView(content: content)
+            }
         } catch {
             print("Failed to show ad: \(error)")
         }

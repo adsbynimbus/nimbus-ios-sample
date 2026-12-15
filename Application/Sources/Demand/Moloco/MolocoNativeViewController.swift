@@ -27,10 +27,6 @@ final class MolocoNativeViewController: SampleAdViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        MolocoExtension.nativeAdViewProvider = { _, assets in
-            MolocoNativeAdView(assets: assets)
-        }
-        
         contentView.translatesAutoresizingMaskIntoConstraints = false
         contentView.backgroundColor = .clear
         
@@ -56,7 +52,9 @@ final class MolocoNativeViewController: SampleAdViewController {
             .onError { [weak self] error in
                 self?.didReceiveNimbusError(error: error)
             }
-            .show(in: contentView)
+            .show(in: contentView) { content in
+                NativeTemplateView(content: content)
+            }
         } catch {
             print("Failed to show ad: \(error)")
         }

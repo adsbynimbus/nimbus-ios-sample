@@ -36,10 +36,6 @@ class VungleViewController: SampleAdViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        VungleExtension.nativeAdViewProvider = { (container, nativeAd) in
-            NimbusVungleNativeAdView(nativeAd)
-        }
-        
         setupContentView()
         
         Task {
@@ -124,7 +120,9 @@ class VungleViewController: SampleAdViewController {
             .onError { [weak self] error in
                 self?.didReceiveNimbusError(error: error)
             }
-            .show(in: nativeAdContentView)
+            .show(in: nativeAdContentView) { content in
+                NativeTemplateView(content: content)
+            }
         }
     }
 }

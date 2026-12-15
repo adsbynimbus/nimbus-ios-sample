@@ -16,7 +16,6 @@ class AdMobNativeViewController: SampleAdViewController {
     
     var nativeAd: InlineAd?
     
-    var adView: AdMobNativeAdView!
     let contentView = UIView()
     
     convenience init(headerTitle: String, headerSubTitle: String) {
@@ -29,10 +28,6 @@ class AdMobNativeViewController: SampleAdViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-                
-        AdMobExtension.nativeAdViewProvider = { _, nativeAd in
-            AdMobNativeAdView(nativeAd: nativeAd)
-        }
         
         contentView.translatesAutoresizingMaskIntoConstraints = false
         contentView.backgroundColor = .clear
@@ -65,7 +60,9 @@ class AdMobNativeViewController: SampleAdViewController {
             .onError { [weak self] error in
                 self?.didReceiveNimbusError(error: error)
             }
-            .show(in: contentView)
+            .show(in: contentView) { content in
+                NativeTemplateView(content: content)
+            }
         } catch {
             print("Failed to show ad: \(error)")
         }
